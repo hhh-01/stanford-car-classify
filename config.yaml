@@ -1,0 +1,43 @@
+# 汽车品牌细粒度识别项目配置文件
+
+# 随机种子
+seed: 42
+
+# 数据配置
+data:
+  root: "./Stanford Cars"  # 数据集根目录
+  image_size: 224          # 输入图像尺寸
+  val_ratio: 0.1           # 验证集比例
+
+# 模型配置
+model:
+  type: "resnet"           # 模型类型
+  base_channels: 64        # 基础通道数
+  dropout: 0.2             # Dropout率
+
+# 损失函数配置
+loss:
+  type: "cross_entropy"    # 损失函数类型: cross_entropy 或 focal
+  gamma: 2.0               # Focal Loss的gamma参数
+  alpha: 1.0               # Focal Loss的alpha参数
+
+# 优化器配置
+optimizer:
+  type: "sgd"              # 优化器类型: sgd 或 adam
+  lr: 0.01                 # 学习率
+  momentum: 0.9            # SGD动量
+  weight_decay: 0.0001     # 权重衰减
+
+# 训练配置
+training:
+  epochs: 50               # 训练轮数
+  batch_size: 32           # 批次大小
+  mixup: false             # 是否使用MixUp数据增强
+  mixup_alpha: 1.0         # MixUp的alpha参数
+  early_stop_patience: 20  # 早停耐心值
+  save_dir: "./checkpoints" # 模型保存目录
+
+# 学习率调度器配置
+scheduler:
+  type: "cosine"           # 调度器类型: cosine 或 none
+  eta_min: 0               # 最小学习率
